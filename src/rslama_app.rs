@@ -166,28 +166,29 @@ fn main() {
 
     let already_up = is_server_up();
     let proxy_ipc = event_loop.create_proxy();
-    let webview = if already_up {
-        WebViewBuilder::new()
-            .with_ipc_handler(move |req| {
-                let _ = proxy_ipc.send_event(UserEvent::Ipc(req.body().to_string()));
-            })
-            .with_url("http://127.0.0.1:8080")
-            .build(&window)
-            .expect("Failed to create WebView2")
+    let mut wb_view = WebViewBuilder::new().with_ipc_handler(move |req| {
+        let _ = proxy_ipc.send_event(UserEvent::Ipc(req.body().to_string()));
+    });
+    if already_up {
+        wb_view = wb_view.with_url("http://127.0.0.1:8080");
     } else {
         let proxy_ready = event_loop.create_proxy();
         std::thread::spawn(move || {
             spawn_and_wait_server();
             let _ = proxy_ready.send_event(UserEvent::ServerReady);
         });
-        WebViewBuilder::new()
-            .with_ipc_handler(move |req| {
-                let _ = proxy_ipc.send_event(UserEvent::Ipc(req.body().to_string()));
-            })
-            .with_html(SPLASH_HTML)
-            .build(&window)
-            .expect("Failed to create WebView2")
+        wb_view = wb_view.with_html(SPLASH_HTML);
+    }
+
+    #[cfg(target_os = "linux")]
+    let webview = {
+        use tao::platform::unix::WindowExtUnix;
+        use wry::WebViewBuilderExtUnix;
+        let vbox = window.default_vbox().expect("GTK vbox");
+        wb_view.build_gtk(vbox).expect("Failed to create WebKitGTK")
     };
+    #[cfg(not(target_os = "linux"))]
+    let webview = wb_view.build(&window).expect("Failed to create WebView");
 
     // Build System Tray icon & menu
     let tray_menu = Menu::new();
