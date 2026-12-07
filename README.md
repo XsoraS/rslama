@@ -9,7 +9,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/XsoraS/rslama/releases"><img src="https://img.shields.io/badge/release-v1.1.0-f97316?style=flat-square" alt="Release v1.1.0" /></a>
+  <a href="https://github.com/XsoraS/rslama/releases"><img src="https://img.shields.io/badge/release-v1.1.5-f97316?style=flat-square" alt="Release v1.1.5" /></a>
   <a href="https://github.com/XsoraS/llama.rs"><img src="https://img.shields.io/badge/engine-llama.rs-111111?style=flat-square" alt="Engine: llama.rs" /></a>
   <img src="https://img.shields.io/badge/platforms-Windows%20%7C%20macOS%20%7C%20Linux-3b82f6?style=flat-square" alt="Platforms" />
   <img src="https://img.shields.io/badge/rust-1.80+-dea584?style=flat-square" alt="Rust" />

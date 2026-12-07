@@ -29,6 +29,8 @@ jobs:
 
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - name: Install Linux WebKitGTK / Tray dependencies
         if: runner.os == 'Linux'
@@ -45,18 +47,35 @@ jobs:
       - name: Package (Windows)
         if: runner.os == 'Windows'
         shell: pwsh
-        run: Compress-Archive -Force -Path target/release/rslama.exe,target/release/rslama-app.exe,README.md,assets/rslama-logo.png -DestinationPath ${{ matrix.asset }}
+        run: Compress-Archive -Force -Path target/release/rslama.exe,target/release/rslama-app.exe,rslama-setup-win64.cmd,install.ps1,README.md,assets/rslama-logo.png,assets/rslama_v3.ico -DestinationPath ${{ matrix.asset }}
 
       - name: Package (Unix)
         if: runner.os != 'Windows'
         run: tar -czf ${{ matrix.asset }} -C target/release rslama rslama-app -C ../.. README.md assets/rslama-logo.png
 
-      - name: Upload to GitHub Release
-        if: startsWith(github.ref, 'refs/tags/')
-        uses: softprops/action-gh-release@v2
+      - uses: actions/upload-artifact@v4
         with:
+          name: ${{ matrix.asset }}
+          path: ${{ matrix.asset }}
+          if-no-files-found: error
+
+  publish:
+    needs: build
+    if: startsWith(github.ref, 'refs/tags/')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/download-artifact@v4
+        with:
+          path: dist
+          merge-multiple: true
+      - uses: softprops/action-gh-release@v2
+        with:
+          fail_on_unmatched_files: true
           files: |
-            ${{ matrix.asset }}
-            rslama-setup-win64.cmd
+            dist/*
             install.ps1
             install.sh
+            rslama-setup-win64.cmd
