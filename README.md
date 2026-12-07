@@ -7,14 +7,15 @@
 <p align="center">
   <strong>Native Rust Desktop AI App &amp; Ollama-Compatible CLI — Powered by <a href="https://github.com/XsoraS/llama.rs">llama.rs</a></strong>
 </p>
-
-<img width="1363" height="717" alt="image" src="https://github.com/user-attachments/assets/eabbc623-6439-4a20-a129-9cbc8e63ce57" />
-
 <p align="center">
   <a href="https://github.com/XsoraS/rslama/releases"><img src="https://img.shields.io/badge/release-v1.1.5-f97316?style=flat-square" alt="Release v1.1.5" /></a>
   <a href="https://github.com/XsoraS/llama.rs"><img src="https://img.shields.io/badge/engine-llama.rs-111111?style=flat-square" alt="Engine: llama.rs" /></a>
   <img src="https://img.shields.io/badge/platforms-Windows%20%7C%20macOS%20%7C%20Linux-3b82f6?style=flat-square" alt="Platforms" />
   <img src="https://img.shields.io/badge/rust-1.80+-dea584?style=flat-square" alt="Rust" />
+</p>
+<p align="center">
+<img width="1363" height="717" alt="image" src="https://github.com/user-attachments/assets/eabbc623-6439-4a20-a129-9cbc8e63ce57" />
+<img width="745" height="394" alt="image" src="https://github.com/user-attachments/assets/88721255-41e2-4cc8-a659-68f1fabc7b1a" />
 </p>
 
 ---
