@@ -81,23 +81,17 @@ It is built on top of **[llama.rs](https://github.com/XsoraS/llama.rs)** — our
 
 ## Installation (Windows, macOS & Linux)
 
-> **Requirement:** `rslama` connects to **`llama.rs`** as its local inference engine. Make sure both `rslama` and `llama-rs` are in your `PATH` (or in the same folder).
+The installers select the highest stable version number published by both projects with a package for your platform. They install `rslama`, `rslama-app` and `llama-rs` together. For private GitHub releases, set `GH_TOKEN` or `GITHUB_TOKEN` with read access to both repositories.
 
 ### Windows (x64)
-1. Download the latest release archives:
-   - `rslama-v1.1.0-win64.zip` from **[XsoraS/rslama Releases](https://github.com/XsoraS/rslama/releases)** (contains `rslama.exe` and `rslama-app.exe`).
-   - `llama-rs-v1.1.0-win64.zip` from **[XsoraS/llama.rs Releases](https://github.com/XsoraS/llama.rs/releases)** (contains `llama-rs.exe`).
-2. Extract all three binaries (`rslama.exe`, `rslama-app.exe`, `llama-rs.exe`) into a folder on your `PATH` (for example `%USERPROFILE%\.cargo\bin`).
-3. Launch the native desktop app:
-   ```powershell
-   rslama-app
-   ```
-   Or use the terminal CLI:
-   ```powershell
-   rslama run Next-3-Pro-Q2_K
-   ```
 
-### macOS (Apple Silicon & Intel)
+Double-click `rslama-setup-win64.cmd`, then open **rslama** from the Start menu. For private releases, the Windows installer can also use your existing GitHub sign-in through Git. Run `rslama-setup-win64.cmd /online` to download both packages even beside a local kit. The managed inference backend also uses `llama-server.exe` and its DLLs in `%LOCALAPPDATA%\rslama\bin` and a local GGUF model. The installer registers the shortcut and adds the installation directory to your user PATH. To use a local kit, keep `install.ps1`, the launcher and both versioned Win64 ZIPs in the same folder.
+
+### Linux (x64) and macOS (Apple Silicon)
+
+Linux desktop binaries require GTK 3 and WebKitGTK 4.1 at runtime. On Ubuntu 24.04 the WebKit package is `libwebkit2gtk-4.1-0`. Run `bash install.sh`. The installer uses curl, tar and Perl, and installs into `~/.local/bin`. Run `~/.local/bin/rslama-app` to open the app. With local release archives, use `bash install.sh --package-dir DIRECTORY`.
+
+### Build from source on macOS (Apple Silicon & Intel)
 Build from source using Rust (`1.80+`):
 ```bash
 git clone https://github.com/XsoraS/llama.rs.git
